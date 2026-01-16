@@ -1,0 +1,612 @@
+DATA STRUCTURES AND ALGORITHMS - COMPREHENSIVE GUIDE
+=====================================================
+
+TABLE OF CONTENTS
+-----------------
+1. Sorting Algorithms
+2. Stack
+3. Queue and Circular Queue
+4. Stack Applications
+5. Linked Lists
+6. Binary Search Tree (BST)
+7. Graph Traversal (DFS and BFS)
+8. Heap
+9. Hash Map
+
+=====================================================
+
+1. SORTING ALGORITHMS
+=====================================================
+
+BUBBLE SORT
+-----------
+Concept: Repeatedly steps through the list, compares adjacent elements and swaps them if they are in wrong order.
+Time Complexity: O(n²) worst and average case, O(n) best case
+Space Complexity: O(1)
+How it works:
+- Compare adjacent elements
+- Swap if first is greater than second
+- After each pass, largest element "bubbles up" to its correct position
+- Repeat until no swaps are needed
+Best for: Small datasets, nearly sorted data
+Stable: Yes
+
+INSERTION SORT
+--------------
+Concept: Builds final sorted array one item at a time by inserting each element into its proper position.
+Time Complexity: O(n²) worst and average case, O(n) best case
+Space Complexity: O(1)
+How it works:
+- Start with second element
+- Compare with elements before it
+- Insert at correct position by shifting larger elements right
+- Repeat for all elements
+Best for: Small datasets, nearly sorted data, online sorting
+Stable: Yes
+
+SELECTION SORT
+--------------
+Concept: Divides array into sorted and unsorted parts, repeatedly selects minimum element from unsorted part.
+Time Complexity: O(n²) for all cases
+Space Complexity: O(1)
+How it works:
+- Find minimum element in unsorted portion
+- Swap it with first unsorted element
+- Move boundary between sorted and unsorted
+- Repeat until entire array is sorted
+Best for: Small datasets, when memory writes are costly
+Stable: No (standard implementation)
+
+MERGE SORT
+----------
+Concept: Divide and conquer algorithm that divides array into halves, sorts them, and merges back.
+Time Complexity: O(n log n) for all cases
+Space Complexity: O(n)
+How it works:
+- Divide array into two halves recursively
+- Sort each half
+- Merge two sorted halves
+- Base case: single element is already sorted
+Best for: Large datasets, linked lists, external sorting
+Stable: Yes
+
+RADIX SORT
+----------
+Concept: Non-comparative sorting that sorts numbers digit by digit from least to most significant.
+Time Complexity: O(d * (n + k)) where d is digits, k is range
+Space Complexity: O(n + k)
+How it works:
+- Sort by least significant digit first
+- Use stable sort (counting sort) for each digit
+- Move to next significant digit
+- Repeat until all digits processed
+Best for: Integer sorting, fixed-length strings
+Stable: Yes
+
+SHELL SORT
+----------
+Concept: Generalization of insertion sort that allows exchange of far apart elements.
+Time Complexity: O(n log n) to O(n²) depending on gap sequence
+Space Complexity: O(1)
+How it works:
+- Start with large gap between elements
+- Sort elements that are gap distance apart
+- Reduce gap and repeat
+- Final pass is insertion sort with gap=1
+Best for: Medium-sized datasets
+Stable: No
+
+COMPARISON OF SORTING ALGORITHMS
+---------------------------------
+Bubble Sort: Simple but slow, good for teaching
+Insertion Sort: Efficient for small/nearly sorted data
+Selection Sort: Minimizes number of swaps
+Merge Sort: Guaranteed O(n log n), requires extra space
+Radix Sort: Fast for integers, not comparison-based
+Shell Sort: Better than insertion for medium datasets
+
+=====================================================
+
+2. STACK
+=====================================================
+
+Concept: Linear data structure following Last-In-First-Out (LIFO) principle.
+
+Key Operations:
+- Push: Add element to top - O(1)
+- Pop: Remove element from top - O(1)
+- Peek/Top: View top element without removing - O(1)
+- isEmpty: Check if stack is empty - O(1)
+
+Implementation Methods:
+1. Array-based: Fixed size, simple implementation
+2. Linked list-based: Dynamic size, no overflow
+
+Characteristics:
+- Access only from one end (top)
+- No random access to elements
+- Memory efficient for sequential operations
+
+Real-world Applications:
+- Function call management (call stack)
+- Undo/Redo operations
+- Browser history (back button)
+- Expression evaluation
+- Backtracking algorithms
+
+=====================================================
+
+3. QUEUE AND CIRCULAR QUEUE
+=====================================================
+
+ORDINARY QUEUE
+--------------
+Concept: Linear data structure following First-In-First-Out (FIFO) principle.
+
+Key Operations:
+- Enqueue: Add element to rear - O(1)
+- Dequeue: Remove element from front - O(1)
+- Front: View front element - O(1)
+- isEmpty: Check if queue is empty - O(1)
+
+Implementation:
+- Array-based or Linked list-based
+- Two pointers: front and rear
+
+Problem with Array Implementation:
+- After multiple enqueue/dequeue, rear reaches end even if front positions are empty
+- Wasted space at beginning of array
+
+CIRCULAR QUEUE
+--------------
+Concept: Queue where last position connects back to first position, forming a circle.
+
+Key Differences from Ordinary Queue:
+1. Space Utilization: Reuses empty spaces at beginning
+2. Implementation: Uses modulo operation for wrapping
+3. Full Condition: (rear + 1) % size == front
+4. Empty Condition: front == rear
+
+Advantages over Ordinary Queue:
+- Better memory utilization
+- No need to shift elements
+- Fixed size with maximum efficiency
+- Prevents false overflow
+
+When to Use:
+- Circular Queue: Fixed-size buffer, resource scheduling, memory management
+- Ordinary Queue: Dynamic size needed, simple FIFO operations
+
+Real-world Applications:
+- CPU scheduling
+- Printer queue
+- Breadth-First Search
+- Buffering (keyboard, network packets)
+
+=====================================================
+
+4. STACK APPLICATIONS
+=====================================================
+
+INFIX TO POSTFIX CONVERSION
+---------------------------
+Concept: Convert human-readable infix notation to postfix (Reverse Polish Notation).
+
+Infix: A + B * C (operators between operands)
+Postfix: A B C * + (operators after operands)
+
+Algorithm:
+1. Scan infix expression left to right
+2. If operand, add to output
+3. If operator:
+   - Pop operators with higher/equal precedence from stack
+   - Push current operator to stack
+4. If '(', push to stack
+5. If ')', pop until '(' found
+6. After scanning, pop all remaining operators
+
+Operator Precedence:
+- Highest: ^ (exponentiation)
+- Medium: *, /, %
+- Lowest: +, -
+
+Why Postfix?
+- No parentheses needed
+- Easy to evaluate using stack
+- Unambiguous expression
+
+POSTFIX EVALUATION
+------------------
+Concept: Evaluate postfix expression using stack.
+
+Algorithm:
+1. Scan postfix expression left to right
+2. If operand, push to stack
+3. If operator:
+   - Pop two operands
+   - Apply operator (second_popped operator first_popped)
+   - Push result back to stack
+4. Final stack value is result
+
+Example: 5 3 + 2 *
+- Push 5, push 3
+- Pop 3, pop 5, compute 5+3=8, push 8
+- Push 2
+- Pop 2, pop 8, compute 8*2=16, push 16
+- Result: 16
+
+BALANCING OF PARENTHESIS
+-------------------------
+Concept: Check if parentheses, brackets, and braces are properly balanced.
+
+Valid Pairs: (), [], {}
+
+Algorithm:
+1. Scan expression left to right
+2. If opening bracket, push to stack
+3. If closing bracket:
+   - If stack empty, unbalanced
+   - Pop from stack
+   - If popped doesn't match closing bracket, unbalanced
+4. After scanning, if stack empty, balanced; otherwise unbalanced
+
+Examples:
+- Balanced: {[()()]}, [({})]
+- Unbalanced: {[(])}, {[}
+
+Applications:
+- Compiler syntax checking
+- Code editor validation
+- Mathematical expression validation
+
+=====================================================
+
+5. LINKED LISTS
+=====================================================
+
+Concept: Linear data structure where elements are stored in nodes, each pointing to next node.
+
+TYPES OF LINKED LISTS
+----------------------
+
+1. SINGLY LINKED LIST
+   Structure: Each node has data and pointer to next node
+   Components:
+   - Node: data + next pointer
+   - Head: points to first node
+   - Last node points to null
+   
+   Operations:
+   - Insert at beginning: O(1)
+   - Insert at end: O(n) without tail pointer
+   - Delete: O(n)
+   - Search: O(n)
+   
+   Advantages:
+   - Dynamic size
+   - Easy insertion/deletion at beginning
+   
+   Disadvantages:
+   - No backward traversal
+   - Extra memory for pointers
+   - No random access
+
+2. DOUBLY LINKED LIST
+   Structure: Each node has data, pointer to next, and pointer to previous
+   Components:
+   - Node: prev pointer + data + next pointer
+   - Head and tail pointers
+   
+   Operations:
+   - Insert at beginning: O(1)
+   - Insert at end: O(1) with tail pointer
+   - Delete: O(1) if node reference given
+   - Bidirectional traversal
+   
+   Advantages:
+   - Can traverse in both directions
+   - Easier deletion (no need for previous node)
+   - Can insert before a given node
+   
+   Disadvantages:
+   - Extra memory for prev pointer
+   - More complex implementation
+
+3. CIRCULAR LINKED LIST
+   Structure: Last node points back to first node (can be singly or doubly)
+   
+   Characteristics:
+   - No null at end
+   - Can start traversal from any node
+   - Useful for round-robin scheduling
+   
+   Applications:
+   - Music playlist (loop)
+   - Round-robin CPU scheduling
+   - Undo functionality
+
+COMPARISON
+----------
+Singly: Simple, one-way traversal, less memory
+Doubly: Two-way traversal, easier deletion, more memory
+Circular: Continuous loop, no end point
+
+=====================================================
+
+6. BINARY SEARCH TREE (BST)
+=====================================================
+
+Concept: Binary tree where left child < parent < right child for all nodes.
+
+Properties:
+- Each node has at most two children
+- Left subtree contains only smaller values
+- Right subtree contains only larger values
+- No duplicate values (typically)
+- In-order traversal gives sorted sequence
+
+Operations:
+- Search: O(log n) average, O(n) worst case
+- Insert: O(log n) average, O(n) worst case
+- Delete: O(log n) average, O(n) worst case
+- Traversal: O(n)
+
+Traversal Methods:
+1. In-order (Left-Root-Right): Gives sorted order
+2. Pre-order (Root-Left-Right): Used for copying tree
+3. Post-order (Left-Right-Root): Used for deleting tree
+
+Deletion Cases:
+1. Node with no children: Simply remove
+2. Node with one child: Replace with child
+3. Node with two children: Replace with in-order successor or predecessor
+
+Advantages:
+- Fast search, insert, delete (when balanced)
+- Maintains sorted order
+- Dynamic size
+
+Disadvantages:
+- Can become unbalanced (degenerates to linked list)
+- No random access by index
+
+Applications:
+- Database indexing
+- File system organization
+- Expression trees
+- Auto-complete features
+
+Balanced BST Variants:
+- AVL Tree: Strictly balanced
+- Red-Black Tree: Loosely balanced
+- B-Tree: Multi-way tree for databases
+
+=====================================================
+
+7. GRAPH TRAVERSAL - DFS AND BFS
+=====================================================
+
+DEPTH-FIRST SEARCH (DFS)
+------------------------
+Concept: Explores as far as possible along each branch before backtracking.
+
+Algorithm:
+1. Start at root/source node
+2. Mark current node as visited
+3. Recursively visit unvisited adjacent nodes
+4. Backtrack when no unvisited neighbors
+
+Implementation:
+- Recursive (uses call stack)
+- Iterative (uses explicit stack)
+
+Time Complexity: O(V + E) where V=vertices, E=edges
+Space Complexity: O(V) for visited array and stack
+
+Characteristics:
+- Goes deep into graph
+- Uses stack (LIFO)
+- May not find shortest path
+
+Applications:
+- Detecting cycles
+- Topological sorting
+- Solving mazes
+- Finding connected components
+- Path finding
+
+BREADTH-FIRST SEARCH (BFS)
+--------------------------
+Concept: Explores all neighbors at current depth before moving to next level.
+
+Algorithm:
+1. Start at root/source node
+2. Mark as visited and enqueue
+3. While queue not empty:
+   - Dequeue node
+   - Visit all unvisited neighbors
+   - Mark them visited and enqueue
+
+Implementation:
+- Uses queue (FIFO)
+
+Time Complexity: O(V + E)
+Space Complexity: O(V) for visited array and queue
+
+Characteristics:
+- Goes level by level
+- Uses queue (FIFO)
+- Finds shortest path in unweighted graph
+
+Applications:
+- Shortest path in unweighted graph
+- Level-order traversal
+- Social network connections
+- Web crawling
+- GPS navigation
+
+COMPARISON: DFS vs BFS
+----------------------
+DFS:
+- Uses Stack
+- Goes deep first
+- Less memory for sparse graphs
+- Good for: cycle detection, topological sort
+
+BFS:
+- Uses Queue
+- Goes wide first
+- More memory for wide graphs
+- Good for: shortest path, level-order traversal
+
+=====================================================
+
+8. HEAP
+=====================================================
+
+Concept: Complete binary tree satisfying heap property, typically implemented as array.
+
+TYPES OF HEAPS
+--------------
+
+MIN HEAP
+--------
+Property: Parent node ≤ all children nodes
+Root: Contains minimum element
+
+Operations:
+- Insert: Add at end, heapify up - O(log n)
+- Extract Min: Remove root, heapify down - O(log n)
+- Get Min: O(1)
+- Heapify: O(n)
+
+MAX HEAP
+--------
+Property: Parent node ≥ all children nodes
+Root: Contains maximum element
+
+Operations:
+- Insert: Add at end, heapify up - O(log n)
+- Extract Max: Remove root, heapify down - O(log n)
+- Get Max: O(1)
+- Heapify: O(n)
+
+HEAPIFY PROCESS
+---------------
+Heapify Up (Bubble Up):
+- Used after insertion
+- Compare with parent
+- Swap if heap property violated
+- Repeat until root or property satisfied
+
+Heapify Down (Bubble Down):
+- Used after deletion
+- Compare with children
+- Swap with smaller child (min heap) or larger child (max heap)
+- Repeat until leaf or property satisfied
+
+Array Representation:
+- Parent of node i: (i-1)/2
+- Left child of node i: 2*i + 1
+- Right child of node i: 2*i + 2
+
+COMPARISON: MIN HEAP vs MAX HEAP
+---------------------------------
+Min Heap:
+- Root is minimum
+- Used for: ascending priority queue, finding k largest elements
+
+Max Heap:
+- Root is maximum
+- Used for: descending priority queue, finding k smallest elements
+
+Applications:
+- Priority Queue implementation
+- Heap Sort algorithm
+- Finding kth largest/smallest element
+- Median maintenance
+- Dijkstra's shortest path
+- Huffman coding
+
+Advantages:
+- Fast access to min/max: O(1)
+- Efficient insert/delete: O(log n)
+- Space efficient (array-based)
+
+=====================================================
+
+9. HASH MAP
+=====================================================
+
+Concept: Data structure that maps keys to values using hash function for fast access.
+
+Components:
+- Hash Function: Converts key to array index
+- Buckets/Slots: Array positions to store values
+- Collision Resolution: Handles multiple keys mapping to same index
+
+Hash Function Properties:
+- Deterministic: Same key always produces same hash
+- Uniform distribution: Spreads keys evenly
+- Fast computation
+
+Collision Resolution Methods:
+1. Chaining: Each bucket contains linked list of entries
+2. Open Addressing: Find next available slot
+   - Linear Probing: Check next slot
+   - Quadratic Probing: Check i² slots away
+   - Double Hashing: Use second hash function
+
+Operations:
+- Insert: O(1) average, O(n) worst case
+- Search: O(1) average, O(n) worst case
+- Delete: O(1) average, O(n) worst case
+
+Load Factor:
+- Ratio of entries to buckets
+- Higher load factor → more collisions
+- Rehashing when load factor exceeds threshold
+
+Advantages:
+- Very fast average-case operations
+- Flexible key types
+- Dynamic sizing
+
+Disadvantages:
+- No ordering of elements
+- Worst-case O(n) operations
+- Extra memory for buckets
+- Hash function design critical
+
+Applications:
+- Database indexing
+- Caching
+- Symbol tables in compilers
+- Counting frequencies
+- Detecting duplicates
+- Implementing sets
+
+Common Hash Map Variants:
+- HashMap: No ordering
+- LinkedHashMap: Maintains insertion order
+- TreeMap: Maintains sorted order (not hash-based)
+
+=====================================================
+
+SUMMARY
+=====================================================
+
+Sorting: Choose based on data size, memory, stability needs
+Stack: LIFO for function calls, expression evaluation, backtracking
+Queue: FIFO for scheduling, BFS, buffering
+Circular Queue: Better space utilization than ordinary queue
+Linked Lists: Dynamic size, choose type based on traversal needs
+BST: Fast search in sorted data, balance is crucial
+DFS: Deep exploration, cycle detection, topological sort
+BFS: Level-wise exploration, shortest path
+Heap: Priority queue, fast min/max access
+Hash Map: Fast key-value lookup, handle collisions properly
+
+=====================================================
+END OF DOCUMENT
+=====================================================
